@@ -1,0 +1,47 @@
+# Part 3 - Code Review
+
+## Given Code
+
+```csharp
+public class CoinManager : MonoBehaviour
+{
+    public GameObject coinPrefab;
+
+    void Update()
+    {
+        if(Input.GetKeyDown(KeyCode.Space))
+        {
+            Instantiate(coinPrefab);
+        }
+    }
+}
+
+# Part 3 - Code Review
+
+After reviewing the given script, I found a few things that can be improved.
+
+### 1. coinPrefab is public
+
+The prefab is declared as a public variable. It works, but I would prefer using [SerializeField] private so that the value can still be assigned from the Inspector while keeping the variable encapsulated.
+
+### 2. Instantiating every time
+
+Whenever the Space key is pressed, a new coin is created. If this happens frequently, it can create unnecessary objects and affect performance.
+
+A better approach would be to use Object Pooling, where existing coin objects are reused instead of creating new ones every time.
+
+### 3. No null check
+
+The code assumes that `coinPrefab` has been assigned. If it is missing in the Inspector, the game will throw an error.
+
+Adding a null check before instantiating would make the script safer.
+
+### 4. No spawn position
+
+The coin is instantiated without specifying where it should appear. In most games, coins are usually spawned at a predefined spawn point or at a specific position.
+
+### 5. Multiple responsibilities
+
+This script is handling both input and spawning. For a small example this is fine, but in a larger project I would separate these responsibilities into different scripts to keep the code easier to maintain.
+
+Overall, the script works for a simple prototype, but these changes would make it more scalable and easier to maintain.

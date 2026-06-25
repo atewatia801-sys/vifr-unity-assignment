@@ -1,0 +1,19 @@
+# Part 4
+
+## 1. How did you structure your project and why?
+
+I divided the project into different folders like Managers, Player, Interactable and Interfaces so everything stays organized. Instead of putting all the logic in one script, I tried to keep each script focused on one task. For example, the player only detects objects, the UI manager shows messages, and the audio manager plays sounds.
+
+I also used an interface for interactions so that if I need to add another interactable object later, I won't have to change the player script.
+
+---
+
+## 2. If another developer joined tomorrow, how would they understand your code?
+
+I tried to keep the project simple to follow. The folder names describe what they contain, and the script names explain their purpose. Since the interaction, UI, audio and game logic are separated, it becomes easier to find where a particular feature is implemented.
+
+---
+
+## 3. If you had one more day, what improvements would you make?
+
+I would spend more time improving the player movement and make the interaction system support more object types. I would also improve the UI, add better sound effects and make the code more configurable instead of hardcoding a few values. Finally, I would add comments wherever I feel the logic is not immediately obvious.
